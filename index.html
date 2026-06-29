@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumis Global Alliance — Organización Juvenil Internacional</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep:      #350689;
+    --purple:    #9533a1;
+    --lavender:  #a97fb8;
+    --lilac:     #ccc0de;
+    --cream:     #f5eec7;
+    --white:     #FFFFFF;
+    --slate:     #4a2a6a;
+    --muted:     #7a5a8a;
+    --border:    #e0d0ee;
+    /* aliases used throughout */
+    --indigo:    #350689;
+    --violet:    #9533a1;
+    --gold:      #9533a1;
+    --gold-soft: #ccc0de;
+    --sky:       #a97fb8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--indigo);
+    line-height: 1.65;
+  }
+
+  /* ─── NAV ─────────────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    background: rgba(53,6,137,0.96);
+    backdrop-filter: blur(10px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 64px;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: .7rem;
+    text-decoration: none;
+  }
+  .nav-brand .logo-mark {
+    width: 36px; height: 36px;
+    background: #f5eec7;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Sora', sans-serif;
+    font-weight: 800; font-size: 1rem;
+    color: var(--indigo);
+  }
+  .nav-brand span {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700; font-size: .9rem;
+    color: var(--white);
+    letter-spacing: .01em;
+  }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,.75);
+    text-decoration: none;
+    font-size: .82rem;
+    font-weight: 500;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: #f5eec7; }
+  .nav-cta {
+    background: #f5eec7;
+    color: #350689 !important;
+    padding: .45rem 1.1rem;
+    border-radius: 6px;
+    font-weight: 700 !important;
+  }
+  .nav-cta:hover { background: #ccc0de !important; color: #350689 !important; }
+
+  /* ─── HERO ─────────────────────────────────────────────────────── */
+  #inicio {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--indigo) 0%, var(--violet) 60%, #350689 100%);
+    display: flex; align-items: center;
+    padding: 7rem 2.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #inicio::before {
+    content:'';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 700px 500px at 80% 50%, rgba(169,127,184,.18), transparent);
+    pointer-events: none;
+  }
+  .hero-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(245,238,199,.15);
+    border: 1px solid rgba(245,238,199,.35);
+    color: #f5eec7;
+    font-size: .75rem; font-weight: 600;
+    padding: .35rem .9rem;
+    border-radius: 100px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: 1.4rem;
+  }
+  .hero-badge::before { content: '✦'; font-size: .65rem; }
+  .hero-title {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+  }
+  .hero-title em {
+    font-style: normal;
+    color: #f5eec7;
+  }
+  .hero-sub {
+    color: rgba(255,255,255,.72);
+    font-size: 1.05rem;
+    max-width: 460px;
+    margin-bottom: 2rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: #f5eec7;
+    color: #350689;
+    padding: .8rem 1.8rem;
+    border-radius: 8px;
+    font-weight: 700; font-size: .92rem;
+    text-decoration: none;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(149,51,161,.45); }
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,.4);
+    color: var(--white);
+    padding: .8rem 1.8rem;
+    border-radius: 8px;
+    font-weight: 600; font-size: .92rem;
+    text-decoration: none;
+    transition: border-color .2s, background .2s;
+  }
+  .btn-outline:hover { border-color: #f5eec7; background: rgba(245,238,199,.08); }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 1rem;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 16px;
+    padding: 1.8rem 1.5rem;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num {
+    font-family: 'Sora', sans-serif;
+    font-size: 2.2rem; font-weight: 800;
+    color: #f5eec7;
+    display: block;
+  }
+  .hero-stat-label {
+    font-size: .78rem; color: rgba(255,255,255,.6);
+    font-weight: 500; text-transform: uppercase; letter-spacing: .04em;
+  }
+  .hero-stat + .hero-stat { border-left: 1px solid rgba(255,255,255,.12); }
+
+  /* ─── SECTIONS GENERIC ─────────────────────────────────────────── */
+  section { padding: 5.5rem 2.5rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: .75rem; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--sky);
+    margin-bottom: .7rem;
+  }
+  .section-title {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+    font-weight: 800;
+    color: var(--indigo);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .section-lead {
+    color: var(--slate);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin-bottom: 3rem;
+  }
+
+  /* ─── IDENTIDAD ─────────────────────────────────────────────────── */
+  #nosotros { background: var(--cream); }
+  .mision-vision {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2rem; margin-bottom: 2.5rem;
+  }
+  .mv-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1.5px solid var(--border);
+  }
+  .mv-card h3 {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--indigo);
+    margin-bottom: .8rem;
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .mv-card h3 .icon {
+    width: 32px; height: 32px;
+    background: #ccc0de;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .9rem;
+  }
+  .mv-card p { color: var(--slate); font-size: .95rem; }
+
+  /* ─── EJES ───────────────────────────────────────────────────────── */
+  #ejes { background: var(--white); }
+  .ejes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .eje-card {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 1.8rem 1.5rem;
+    border: 1.5px solid var(--border);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .eje-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(53,6,137,.1); }
+  .eje-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--indigo), var(--violet));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+  .eje-card h3 {
+    font-family: 'Sora', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    color: var(--indigo);
+    margin-bottom: .5rem;
+  }
+  .eje-card p { font-size: .88rem; color: var(--slate); }
+
+  /* ─── ODS ───────────────────────────────────────────────────────── */
+  #ods { background: linear-gradient(160deg, var(--indigo) 0%, var(--violet) 100%); }
+  #ods .section-eyebrow { color: #f5eec7; }
+  #ods .section-title { color: var(--white); }
+  #ods .section-lead { color: rgba(255,255,255,.7); }
+  .ods-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.2rem;
+  }
+  .ods-card {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 14px;
+    padding: 1.5rem 1.3rem;
+    transition: background .2s;
+  }
+  .ods-card:hover { background: rgba(255,255,255,.14); }
+  .ods-num {
+    font-family: 'Sora', sans-serif;
+    font-size: 2rem; font-weight: 800;
+    color: #f5eec7;
+    display: block; margin-bottom: .3rem;
+  }
+  .ods-card h4 {
+    font-weight: 700; font-size: .9rem;
+    color: var(--white);
+    margin-bottom: .5rem;
+  }
+  .ods-card p { font-size: .82rem; color: rgba(255,255,255,.65); }
+
+  /* ─── ESTRUCTURA ────────────────────────────────────────────────── */
+  #estructura { background: var(--cream); }
+  .areas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .area-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 1.8rem;
+    border: 1.5px solid var(--border);
+    transition: border-color .2s;
+  }
+  .area-card:hover { border-color: var(--sky); }
+  .area-head {
+    display: flex; align-items: center; gap: .8rem;
+    margin-bottom: 1rem;
+  }
+  .area-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .area-card h3 {
+    font-family: 'Sora', sans-serif;
+    font-size: .95rem; font-weight: 700;
+    color: var(--indigo);
+    letter-spacing: .02em;
+  }
+  .area-card ul { list-style: none; display: flex; flex-direction: column; gap: .45rem; }
+  .area-card li {
+    display: flex; gap: .6rem; align-items: flex-start;
+    font-size: .83rem; color: var(--slate);
+  }
+  .area-card li::before { content: '→'; color: var(--sky); font-size: .75rem; margin-top: .15rem; flex-shrink: 0; }
+
+  /* ─── VOLUNTARIADO ──────────────────────────────────────────────── */
+  #voluntariado { background: var(--white); }
+  .vol-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .membership-table {
+    width: 100%; border-collapse: collapse;
+    margin-top: 1.5rem;
+  }
+  .membership-table th {
+    background: var(--indigo);
+    color: var(--white);
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    padding: .8rem 1rem;
+    text-align: left;
+  }
+  .membership-table td {
+    padding: .9rem 1rem;
+    font-size: .85rem;
+    color: var(--slate);
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .membership-table tr:last-child td { border-bottom: none; }
+  .membership-table tr:nth-child(even) td { background: var(--cream); }
+  .badge-tag {
+    display: inline-block;
+    background: #ccc0de;
+    color: #350689;
+    font-size: .72rem; font-weight: 700;
+    padding: .2rem .6rem;
+    border-radius: 4px;
+    letter-spacing: .03em;
+  }
+  .periodos { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 1rem; }
+  .periodo {
+    border-left: 3px solid var(--violet);
+    padding: 1rem 1.2rem;
+    background: var(--cream);
+    border-radius: 0 10px 10px 0;
+  }
+  .periodo h4 {
+    font-family: 'Sora', sans-serif;
+    font-size: .95rem; font-weight: 700;
+    color: var(--indigo); margin-bottom: .4rem;
+  }
+  .periodo p { font-size: .85rem; color: var(--slate); }
+
+  /* ─── PRINCIPIOS ────────────────────────────────────────────────── */
+  #principios { background: var(--cream); }
+  .principios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.2rem;
+  }
+  .principio-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1.5px solid var(--border);
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .principio-num {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.4rem; font-weight: 800;
+    color: var(--border);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 32px;
+    text-align: right;
+  }
+  .principio-card h4 {
+    font-family: 'Sora', sans-serif;
+    font-size: .92rem; font-weight: 700;
+    color: var(--indigo); margin-bottom: .35rem;
+  }
+  .principio-card p { font-size: .82rem; color: var(--slate); }
+
+  /* ─── OBJETIVOS ─────────────────────────────────────────────────── */
+  #objetivos { background: var(--white); }
+  .obj-list { display: flex; flex-direction: column; gap: 1rem; }
+  .obj-item {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    padding: 1.3rem 1.5rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    transition: border-color .2s, background .2s;
+  }
+  .obj-item:hover { border-color: #9533a1; background: #faf0ff; }
+  .obj-circle {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--indigo), var(--violet));
+    color: var(--white);
+    font-family: 'Sora', sans-serif;
+    font-weight: 800; font-size: .8rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .obj-item p { font-size: .9rem; color: var(--slate); margin-top: .1rem; }
+
+  /* ─── ÚNETE ──────────────────────────────────────────────────────── */
+  #unete { background: linear-gradient(135deg, var(--indigo) 0%, var(--violet) 100%); }
+  #unete .section-title { color: var(--white); }
+  #unete .section-lead { color: rgba(255,255,255,.72); }
+  .proceso-steps {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.2rem; margin-bottom: 3rem;
+  }
+  .step {
+    text-align: center;
+    padding: 1.8rem 1.2rem;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 14px;
+    position: relative;
+  }
+  .step-num {
+    font-family: 'Sora', sans-serif;
+    font-size: 2.5rem; font-weight: 800;
+    color: #f5eec7; opacity: .35;
+    position: absolute; top: .8rem; right: 1rem;
+    line-height: 1;
+  }
+  .step-icon { font-size: 1.8rem; margin-bottom: .7rem; }
+  .step h4 {
+    font-family: 'Sora', sans-serif;
+    font-size: .92rem; font-weight: 700;
+    color: var(--white); margin-bottom: .4rem;
+  }
+  .step p { font-size: .8rem; color: rgba(255,255,255,.65); }
+  .cta-box {
+    text-align: center;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 20px;
+    padding: 2.5rem;
+  }
+  .cta-box p { color: rgba(255,255,255,.7); font-size: .95rem; margin-bottom: 1.5rem; }
+  .btn-gold-lg {
+    background: #f5eec7;
+    color: #350689;
+    padding: 1rem 2.5rem;
+    border-radius: 10px;
+    font-weight: 800; font-size: 1rem;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-gold-lg:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(204,192,222,.5); }
+
+  /* ─── RECONOCIMIENTOS ───────────────────────────────────────────── */
+  #reconocimientos { background: var(--cream); }
+  .rec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .rec-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1.5px solid var(--border);
+    display: flex; gap: 1.2rem;
+  }
+  .rec-icon {
+    font-size: 2.2rem;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .rec-card h3 {
+    font-family: 'Sora', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    color: var(--indigo); margin-bottom: .5rem;
+  }
+  .rec-card p { font-size: .87rem; color: var(--slate); }
+
+  /* ─── FOOTER ─────────────────────────────────────────────────────── */
+  footer {
+    background: var(--indigo);
+    color: rgba(255,255,255,.65);
+    padding: 3rem 2.5rem 2rem;
+  }
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    margin-bottom: 2rem;
+  }
+  .footer-brand h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.3rem; font-weight: 800;
+    color: var(--white); margin-bottom: .5rem;
+  }
+  .footer-brand p { font-size: .85rem; line-height: 1.6; max-width: 300px; }
+  .footer-col h4 {
+    font-family: 'Sora', sans-serif;
+    font-size: .78rem; font-weight: 700;
+    color: var(--white);
+    letter-spacing: .08em; text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+  .footer-col a { color: rgba(255,255,255,.6); text-decoration: none; font-size: .85rem; transition: color .2s; }
+  .footer-col a:hover { color: #f5eec7; }
+  .footer-bottom {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: .78rem;
+    flex-wrap: wrap; gap: .5rem;
+  }
+  .footer-founders { color: rgba(255,255,255,.5); }
+
+  /* ─── RESPONSIVE ─────────────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .hero-grid, .mision-vision, .vol-two-col, .rec-grid, .footer-inner {
+      grid-template-columns: 1fr;
+    }
+    .nav-links { display: none; }
+    .hero-stats { grid-template-columns: 1fr 1fr 1fr; }
+    .hero-stat + .hero-stat { border-left: none; border-top: 1px solid rgba(255,255,255,.12); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══════════════════════════════════════════════════════════ -->
+<nav>
+  <a href="#inicio" class="nav-brand">
+    <div class="logo-mark">LGA</div>
+    <span>Lumis Global Alliance</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#ejes">Ejes</a></li>
+    <li><a href="#estructura">Estructura</a></li>
+    <li><a href="#voluntariado">Voluntariado</a></li>
+    <li><a href="#objetivos">Objetivos</a></li>
+    <li><a href="#unete" class="nav-cta">Únete</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ══════════════════════════════════════════════════════════ -->
+<section id="inicio">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge">Organización Juvenil Internacional</div>
+        <h1 class="hero-title">
+          Orientamos jóvenes hacia un futuro <em>más brillante</em>
+        </h1>
+        <p class="hero-sub">
+          Lumis Global Alliance conecta el talento juvenil con oportunidades académicas, bienestar y liderazgo en toda América Latina.
+        </p>
+        <div class="hero-actions">
+          <a href="#unete" class="btn-primary">Únete como voluntario</a>
+          <a href="#nosotros" class="btn-outline">Conoce más</a>
+        </div>
+      </div>
+      <div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-num">10K</span>
+            <span class="hero-stat-label">Meta jóvenes 2027</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">20+</span>
+            <span class="hero-stat-label">Alianzas estratégicas</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">5</span>
+            <span class="hero-stat-label">Países América Latina</span>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:1.5rem; color:rgba(255,255,255,.8); font-size:.88rem; line-height:1.65;">
+          <strong style="color:#f5eec7; font-family:'Sora',sans-serif;">Sede Lima, Perú · Presencia digital global</strong><br>
+          Jóvenes de 15 a 28 años, sin importar carrera, país o contexto — todos son bienvenidos.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NOSOTROS / IDENTIDAD ══════════════════════════════════════════ -->
+<section id="nosotros">
+  <div class="container">
+    <p class="section-eyebrow">Identidad Organizacional</p>
+    <h2 class="section-title">¿Quiénes somos?</h2>
+    <p class="section-lead">
+      Una organización juvenil internacional sin fines de lucro, fundada por y para jóvenes, con la convicción de que el acceso a la información transforma vidas.
+    </p>
+    <div class="mision-vision">
+      <div class="mv-card">
+        <h3><span class="icon">🎯</span> Misión</h3>
+        <p>Orientar y acompañar a jóvenes en el descubrimiento de oportunidades académicas y profesionales, y en el fortalecimiento de su bienestar y liderazgo personal, desde entornos digitales y presenciales.</p>
+      </div>
+      <div class="mv-card">
+        <h3><span class="icon">🌟</span> Visión</h3>
+        <p>Ser reconocida para el año 2027 como una de las organizaciones juveniles de mayor referencia en América Latina en orientación educativa y desarrollo integral juvenil.</p>
+      </div>
+    </div>
+    <div class="mv-card" style="border-color:#9533a1; background:#faf0ff;">
+      <h3><span class="icon">📍</span> Espacio Operativo</h3>
+      <p>Lumis Global Alliance opera principalmente desde entornos digitales, con sede operativa en Lima, Perú, y capacidad de establecer nodos en otras ciudades o países conforme al crecimiento de sus proyectos y alianzas estratégicas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EJES DE ACCIÓN ════════════════════════════════════════════════ -->
+<section id="ejes">
+  <div class="container">
+    <p class="section-eyebrow">Ejes de Acción</p>
+    <h2 class="section-title">Nuestros pilares de trabajo</h2>
+    <p class="section-lead">Cuatro ejes estratégicos guían cada proyecto, programa y contenido que generamos.</p>
+    <div class="ejes-grid">
+      <div class="eje-card">
+        <div class="eje-icon">🧭</div>
+        <h3>Exploración de Carreras</h3>
+        <p>Ampliación del horizonte vocacional con información actualizada sobre perfiles profesionales y rutas de desarrollo.</p>
+      </div>
+      <div class="eje-card">
+        <div class="eje-icon">💚</div>
+        <h3>Bienestar Juvenil</h3>
+        <p>Promoción del autoconocimiento, la salud emocional y el equilibrio personal como base del éxito.</p>
+      </div>
+      <div class="eje-card">
+        <div class="eje-icon">🚀</div>
+        <h3>Empoderamiento y Liderazgo</h3>
+        <p>Desarrollo de habilidades de liderazgo, autonomía y agencia personal en jóvenes de 15 a 28 años.</p>
+      </div>
+      <div class="eje-card">
+        <div class="eje-icon">🤝</div>
+        <h3>Alianzas Estratégicas</h3>
+        <p>Construcción de redes de colaboración con organizaciones, instituciones y actores clave del sector.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ODS ═══════════════════════════════════════════════════════════ -->
+<section id="ods">
+  <div class="container">
+    <p class="section-eyebrow">Agenda 2030 — Naciones Unidas</p>
+    <h2 class="section-title">Objetivos de Desarrollo Sostenible</h2>
+    <p class="section-lead">Nuestro trabajo se alinea con cinco ODS de la Agenda 2030 de la ONU.</p>
+    <div class="ods-grid">
+      <div class="ods-card">
+        <span class="ods-num">3</span>
+        <h4>Salud y Bienestar</h4>
+        <p>Promovemos el bienestar físico y emocional de los jóvenes como base del desarrollo integral.</p>
+      </div>
+      <div class="ods-card">
+        <span class="ods-num">4</span>
+        <h4>Educación de Calidad</h4>
+        <p>Ampliamos el acceso a oportunidades educativas, orientación vocacional y formación continua.</p>
+      </div>
+      <div class="ods-card">
+        <span class="ods-num">8</span>
+        <h4>Trabajo Decente</h4>
+        <p>Orientamos a jóvenes hacia el mercado laboral y el desarrollo de competencias profesionales.</p>
+      </div>
+      <div class="ods-card">
+        <span class="ods-num">10</span>
+        <h4>Reducción de Desigualdades</h4>
+        <p>Garantizamos acceso equitativo a nuestros programas, sin distinción de origen o contexto.</p>
+      </div>
+      <div class="ods-card">
+        <span class="ods-num">17</span>
+        <h4>Alianzas para los Objetivos</h4>
+        <p>Construimos redes de colaboración con organizaciones, instituciones y actores estratégicos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRINCIPIOS ════════════════════════════════════════════════════ -->
+<section id="principios">
+  <div class="container">
+    <p class="section-eyebrow">Principios Organizacionales</p>
+    <h2 class="section-title">Lo que guía cada decisión</h2>
+    <p class="section-lead">Siete principios orientan todas las relaciones, proyectos y procesos de Lumis.</p>
+    <div class="principios-grid">
+      <div class="principio-card">
+        <span class="principio-num">01</span>
+        <div>
+          <h4>Acceso e Inclusión</h4>
+          <p>Toda persona joven, sin importar su origen, carrera o contexto, tiene derecho a la orientación y recursos de Lumis.</p>
+        </div>
+      </div>
+      <div class="principio-card">
+        <span class="principio-num">02</span>
+        <div>
+          <h4>Evidencia y Rigor</h4>
+          <p>Toda información que se comparte se fundamenta en fuentes verificadas e investigación actualizada.</p>
+        </div>
+      </div>
+      <div class="principio-card">
+        <span class="principio-num">03</span>
+        <div>
+          <h4>Empoderamiento Genuino</h4>
+          <p>Acompañamos a los jóvenes a creer en su potencial y tomar decisiones autónomas.</p>
+        </div>
+      </div>
+      <div class="principio-card">
+        <span class="principio-num">04</span>
+        <div>
+          <h4>Bienestar Integral</h4>
+          <p>El éxito académico y profesional está profundamente vinculado a la salud emocional.</p>
+        </div>
+      </div>
+      <div class="principio-card">
+        <span class="principio-num">05</span>
+        <div>
+          <h4>Colaboración Estratégica</h4>
+          <p>Construimos alianzas con organizaciones, universidades, empresas y redes internacionales.</p>
+        </div>
+      </div>
+      <div class="principio-card">
+        <span class="principio-num">06</span>
+        <div>
+          <h4>Innovación y Adaptabilidad</h4>
+          <p>Empleamos metodologías y herramientas digitales innovadoras para alcanzar a más jóvenes.</p>
+        </div>
+      </div>
+      <div class="principio-card">
+        <span class="principio-num">07</span>
+        <div>
+          <h4>Transparencia y Ética</h4>
+          <p>Actuamos con honestidad, coherencia y responsabilidad en todos los procesos internos y externos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ESTRUCTURA ════════════════════════════════════════════════════ -->
+<section id="estructura">
+  <div class="container">
+    <p class="section-eyebrow">Estructura Organizacional</p>
+    <h2 class="section-title">Seis áreas estratégicas</h2>
+    <p class="section-lead">Cada área cuenta con coordinador, subcoordinador y equipo de voluntarios para garantizar liderazgo compartido y continuidad operativa.</p>
+
+    <!-- Cofundadores -->
+    <div style="display:flex; gap:1.5rem; margin-bottom:2.5rem; flex-wrap:wrap;">
+      <div style="flex:1; min-width:220px; background:linear-gradient(135deg,var(--indigo),var(--violet)); border-radius:16px; padding:1.8rem; color:var(--white); text-align:center;">
+        <div style="font-size:2rem; margin-bottom:.5rem;">👑</div>
+        <div style="font-family:'Sora',sans-serif; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:#f5eec7; margin-bottom:.3rem;">Cofundadora</div>
+        <div style="font-weight:700; font-size:.95rem;">Ana Belén Marroquín Pucce</div>
+      </div>
+      <div style="flex:1; min-width:220px; background:linear-gradient(135deg,var(--indigo),var(--violet)); border-radius:16px; padding:1.8rem; color:var(--white); text-align:center;">
+        <div style="font-size:2rem; margin-bottom:.5rem;">👑</div>
+        <div style="font-family:'Sora',sans-serif; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:#f5eec7; margin-bottom:.3rem;">Cofundador</div>
+        <div style="font-weight:700; font-size:.95rem;">Lenny Michael Alexander Arévalo Zovileta</div>
+      </div>
+    </div>
+
+    <div class="areas-grid">
+      <div class="area-card">
+        <div class="area-head">
+          <div class="area-dot" style="background:#a97fb8;"></div>
+          <h3>ALIANZAS</h3>
+        </div>
+        <ul>
+          <li>Gestiona alianzas con organizaciones y universidades a nivel nacional e internacional.</li>
+          <li>Representa a Lumis en espacios de diálogo interorganizacional.</li>
+          <li>Redacta y gestiona comunicaciones formales para propuestas de alianza.</li>
+          <li>Elabora informes de relaciones interinstitucionales por ciclo.</li>
+        </ul>
+      </div>
+      <div class="area-card">
+        <div class="area-head">
+          <div class="area-dot" style="background:#9533a1;"></div>
+          <h3>ECONOMÍA Y LOGÍSTICA</h3>
+        </div>
+        <ul>
+          <li>Administra los recursos económicos y materiales con transparencia.</li>
+          <li>Planifica la logística de eventos, proyectos y actividades institucionales.</li>
+          <li>Elabora presupuestos y genera reportes financieros periódicos.</li>
+          <li>Asegura la sostenibilidad operativa a corto y mediano plazo.</li>
+        </ul>
+      </div>
+      <div class="area-card">
+        <div class="area-head">
+          <div class="area-dot" style="background:#7C5CBF;"></div>
+          <h3>INVESTIGACIÓN Y ESCRITURA</h3>
+        </div>
+        <ul>
+          <li>Analiza problemáticas sociales y educativas para sustentar proyectos.</li>
+          <li>Verifica y selecciona información de fuentes académicas confiables.</li>
+          <li>Elabora informes, artículos, guías y documentos con rigor y claridad.</li>
+          <li>Produce contenido escrito para redes sociales y publicaciones institucionales.</li>
+        </ul>
+      </div>
+      <div class="area-card">
+        <div class="area-head">
+          <div class="area-dot" style="background:#E85D75;"></div>
+          <h3>MARKETING</h3>
+        </div>
+        <ul>
+          <li>Lidera la estrategia digital, identidad visual y presencia pública.</li>
+          <li>Supervisa redes sociales, campañas y medios de comunicación.</li>
+          <li>Asegura la coherencia de marca en todos los materiales.</li>
+          <li>Diseña contenido gráfico, audiovisual y campañas de alto impacto.</li>
+        </ul>
+      </div>
+      <div class="area-card">
+        <div class="area-head">
+          <div class="area-dot" style="background:#3DAD8A;"></div>
+          <h3>PROYECTOS Y EVENTOS</h3>
+        </div>
+        <ul>
+          <li>Diseña, planifica y ejecuta proyectos sociales, educativos y de liderazgo.</li>
+          <li>Coordina la realización de eventos internos y externos.</li>
+          <li>Evalúa resultados e impacto mediante indicadores de seguimiento.</li>
+          <li>Elabora informes, cronogramas y estrategias de mejora continua.</li>
+        </ul>
+      </div>
+      <div class="area-card">
+        <div class="area-head">
+          <div class="area-dot" style="background:#F28A30;"></div>
+          <h3>RECURSOS HUMANOS</h3>
+        </div>
+        <ul>
+          <li>Dirige procesos de admisión e inducción de nuevos voluntarios.</li>
+          <li>Diseña y ejecuta programas de formación continua del equipo.</li>
+          <li>Gestiona el bienestar y la cultura organizacional interna.</li>
+          <li>Administra reconocimientos y beneficios no monetarios.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VOLUNTARIADO ══════════════════════════════════════════════════ -->
+<section id="voluntariado">
+  <div class="container">
+    <p class="section-eyebrow">Comunidad de Voluntarios</p>
+    <h2 class="section-title">Tu trayectoria en Lumis</h2>
+    <p class="section-lead">Jóvenes de 15 a 28 años, de cualquier carrera, país o contexto. No se requiere experiencia previa — solo compromiso y voluntad de crecer.</p>
+    <div class="vol-two-col">
+      <div>
+        <h3 style="font-family:'Sora',sans-serif; font-size:1.1rem; font-weight:700; color:var(--indigo); margin-bottom:1rem;">Categorías de Membresía</h3>
+        <table class="membership-table">
+          <thead>
+            <tr>
+              <th>Categoría</th>
+              <th>Descripción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge-tag">Activa</span></td>
+              <td>Completan el proceso de admisión y participan regularmente en actividades y proyectos.</td>
+            </tr>
+            <tr>
+              <td><span class="badge-tag">Destacada</span></td>
+              <td>Miembros activos con desempeño sobresaliente en constancia, ética, calidad e impacto.</td>
+            </tr>
+            <tr>
+              <td><span class="badge-tag">Coordinadores</span></td>
+              <td>Provienen de la Comunidad Destacada y asumen liderazgo colaborativo de equipos.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="margin-top:1.5rem; padding:1.2rem; background:var(--cream); border-radius:12px; font-size:.85rem; color:var(--slate);">
+          <strong style="color:var(--indigo);">Certificación</strong><br>
+          Al concluir tu trayectoria, Lumis emite un certificado que refleja el tiempo, proyectos y aprendizajes de tu voluntariado.
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:'Sora',sans-serif; font-size:1.1rem; font-weight:700; color:var(--indigo); margin-bottom:1rem;">Periodos de Voluntariado</h3>
+        <div class="periodos">
+          <div class="periodo">
+            <h4>Periodo de Conexión — 3 meses</h4>
+            <p>Te integras al equipo, conoces la cultura organizacional y realizas tus primeras contribuciones. Al finalizar, evaluación colaborativa con tu coordinador.</p>
+          </div>
+          <div class="periodo">
+            <h4>Periodo de Desarrollo — continuación voluntaria</h4>
+            <p>Asumes responsabilidades más complejas, lideras proyectos y puedes postular a roles de coordinación. La duración responde a tu compromiso.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ OBJETIVOS ═════════════════════════════════════════════════════ -->
+<section id="objetivos">
+  <div class="container">
+    <p class="section-eyebrow">Horizonte 2025–2027</p>
+    <h2 class="section-title">Objetivos Estratégicos</h2>
+    <p class="section-lead">Cinco metas concretas que guían el crecimiento de Lumis en los próximos años.</p>
+    <div class="obj-list">
+      <div class="obj-item">
+        <div class="obj-circle">01</div>
+        <p>Alcanzar a <strong>10,000 jóvenes beneficiarios</strong> a través de programas, eventos y contenido digital.</p>
+      </div>
+      <div class="obj-item">
+        <div class="obj-circle">02</div>
+        <p>Consolidar <strong>alianzas activas con al menos 20 organizaciones</strong> nacionales e internacionales.</p>
+      </div>
+      <div class="obj-item">
+        <div class="obj-circle">03</div>
+        <p>Lanzar un <strong>programa estructurado de orientación vocacional</strong> con acompañamiento personalizado.</p>
+      </div>
+      <div class="obj-item">
+        <div class="obj-circle">04</div>
+        <p>Desarrollar un <strong>repositorio digital de recursos</strong> sobre carreras y liderazgo de acceso gratuito.</p>
+      </div>
+      <div class="obj-item">
+        <div class="obj-circle">05</div>
+        <p>Contar con una <strong>red de voluntarios activos en al menos 5 países</strong> de América Latina.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RECONOCIMIENTOS ═══════════════════════════════════════════════ -->
+<section id="reconocimientos">
+  <div class="container">
+    <p class="section-eyebrow">Reconocimientos</p>
+    <h2 class="section-title">Valoramos tu aporte</h2>
+    <p class="section-lead">Lumis cuenta con dos reconocimientos formales para quienes hacen la diferencia.</p>
+    <div class="rec-grid">
+      <div class="rec-card">
+        <div class="rec-icon">🌟</div>
+        <div>
+          <h3>Reconocimiento por Constancia</h3>
+          <p>Para voluntarios que demuestran participación activa, responsabilidad y cumplimiento sostenido durante su trayectoria en Lumis Global Alliance.</p>
+        </div>
+      </div>
+      <div class="rec-card">
+        <div class="rec-icon">🏆</div>
+        <div>
+          <h3>Reconocimiento por Excelencia e Innovación</h3>
+          <p>Para voluntarios que superan las expectativas de su rol, aportando ideas creativas, liderazgo activo y soluciones innovadoras al equipo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ÚNETE ══════════════════════════════════════════════════════════ -->
+<section id="unete">
+  <div class="container">
+    <p class="section-eyebrow">Proceso de Admisión</p>
+    <h2 class="section-title">Únete a Lumis Global Alliance</h2>
+    <p class="section-lead">Un proceso claro y transparente, con duración máxima de dos semanas desde el cierre de la convocatoria.</p>
+    <div class="proceso-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-icon">📢</div>
+        <h4>Convocatoria</h4>
+        <p>Publicamos en redes sociales con los requisitos y roles disponibles. Tú completas el formulario.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-icon">🔍</div>
+        <h4>Revisión Inicial</h4>
+        <p>RRHH revisa postulaciones y verifica requisitos básicos. Se notifica a los seleccionados.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-icon">👥</div>
+        <h4>Entrevista Grupal</h4>
+        <p>Evaluación de colaboración, comunicación e iniciativa. Conoces la cultura de Lumis.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-icon">🎯</div>
+        <h4>Entrevista Individual</h4>
+        <p>Profundización en autonomía, motivaciones y alineación con los principios organizacionales.</p>
+      </div>
+    </div>
+    <div class="cta-box">
+      <p>¿Listo para transformar vidas junto a una comunidad de jóvenes comprometidos con el cambio social en América Latina?</p>
+      <a href="mailto:lumis@example.com" class="btn-gold-lg">Postula ahora →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h2>Lumis Global Alliance</h2>
+      <p>Organización Juvenil Internacional sin fines de lucro. Orientamos jóvenes de América Latina hacia oportunidades académicas, bienestar y liderazgo.</p>
+      <p style="margin-top:.8rem;">📍 Lima, Perú · Operación digital global</p>
+    </div>
+    <div class="footer-col">
+      <h4>Organización</h4>
+      <ul>
+        <li><a href="#nosotros">Quiénes somos</a></li>
+        <li><a href="#ejes">Ejes de acción</a></li>
+        <li><a href="#estructura">Estructura</a></li>
+        <li><a href="#principios">Principios</a></li>
+        <li><a href="#objetivos">Objetivos 2027</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Voluntariado</h4>
+      <ul>
+        <li><a href="#voluntariado">Cómo unirte</a></li>
+        <li><a href="#voluntariado">Membresía</a></li>
+        <li><a href="#reconocimientos">Reconocimientos</a></li>
+        <li><a href="#unete">Proceso de admisión</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Lumis Global Alliance — Documento Marco Organizacional</span>
+    <span class="footer-founders">Cofundadores: Ana Belén Marroquín Pucce · Lenny Michael Alexander Arévalo Zovileta</span>
+  </div>
+</footer>
+
+</body>
+</html>
